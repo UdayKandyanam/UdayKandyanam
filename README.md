@@ -8,6 +8,13 @@ I operate Kubernetes platforms on AWS and Azure and build the tooling around the
 
 At UnitedHealth Group I work on the platform team. Recent work includes Go and Python automation for Kubernetes operations (manual operations down 70%), an LLM-based agent that diagnoses platform issues inside Microsoft Teams, a knowledge assistant that answers platform questions from internal documentation and runbooks, and an event-driven pipeline that keeps the internal developer dashboard current. The fuller write-up, with the engineering decisions behind three of those systems, is on my portfolio: [udaykandyanam.com](https://udaykandyanam.com).
 
+## Notes
+
+Two engineering decisions from the portfolio write-up:
+
+- I built the Teams issue-diagnosis agent to diagnose and recommend, never to change production. Engineers review the diagnosis and make changes themselves. A chat thread cannot show raw logs, so the agent hands back a worked diagnosis instead. In return, adoption costs nothing, since engineers ask where they already talk. [Read it on the portfolio](https://udaykandyanam.com/#work)
+- I turned routine Kubernetes operations into self-service APIs instead of a ticket queue. The tradeoff: the platform team owns an API surface and its support. In return, routine work became consistent and repeatable, and manual operations fell 70%. [Same write-up](https://udaykandyanam.com/#work)
+
 ## Projects here
 
 [KubePulse](https://github.com/UdayKandyanam/kubepulse): a Go CLI that reads a Kubernetes cluster snapshot and reports what is wrong, the evidence for it, and the next step to take. Diagnose only, nothing in it changes a cluster.
